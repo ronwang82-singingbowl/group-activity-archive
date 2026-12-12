@@ -158,7 +158,7 @@ function App() {
 
         <section className="waterfall-feature" id="waterfall" aria-labelledby="waterfall-title">
           <div className="section-wrap waterfall-inner">
-            <div className="waterfall-heading"><p className="eyebrow">A DAY TO REMEMBER</p><h2 id="waterfall-title">一起衝瀑布</h2><p>水聲、笑聲，還有一起留下的回憶</p></div>
+            <div className="waterfall-heading"><p className="eyebrow">A DAY TO REMEMBER</p><h2 id="waterfall-title">一起衝瀑布</h2><p>活動日期｜<time dateTime="2026-03-22">2026 年 3 月 22 日</time></p><p>水聲、笑聲，還有一起留下的回憶</p></div>
             <video className="waterfall-video" controls playsInline preload="metadata" src={`${import.meta.env.BASE_URL}waterfall-2026.mp4`} aria-label="衝瀑布活動回顧影片">你的瀏覽器無法播放這段影片</video>
             <p className="waterfall-credit">配樂：<a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400037">Carefree</a> — Kevin MacLeod，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>；已調整長度及音量</p>
           </div>
