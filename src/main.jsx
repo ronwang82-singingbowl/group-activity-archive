@@ -46,6 +46,21 @@ const waterfallEvent = {
   count: '活動影片'
 };
 
+const reunionEvent = {
+  id: 'reunion-20260927',
+  date: '2026.09.27',
+  year: '2026',
+  tag: '相聚時光',
+  title: '奶哥家圓滿團聚',
+  summary: '一起玩遊戲、聊天，留下相聚的歡樂時光',
+  story: '一起玩遊戲、聊天，留下相聚的歡樂時光',
+  image: `${import.meta.env.BASE_URL}reunion-cover.jpg`,
+  videoUrl: 'https://ronwang82-singingbowl.github.io/group-activity-archive/reunion-20260927.mp4',
+  count: '活動影片'
+};
+const featuredEvents = [waterfallEvent, reunionEvent];
+const featuredEventIds = new Set(featuredEvents.map(event => event.id));
+
 function Arrow({ diagonal = false }) { return <span aria-hidden="true" className="arrow">{diagonal ? '↗' : '→'}</span>; }
 
 function BrandMark() {
@@ -122,7 +137,7 @@ function App() {
     setPreviousHeroSlide({ index: heroSlide, currentTime: frameTime });
     setHeroSlide((heroSlide + 1) % heroSlides.length);
   };
-  const combinedEvents = (events.some(event => event.id === waterfallEvent.id) ? events : [...events, waterfallEvent]).slice().sort((a, b) => b.date.localeCompare(a.date));
+  const combinedEvents = [...events, ...featuredEvents.filter(item => !events.some(event => event.id === item.id))].sort((a, b) => b.date.localeCompare(a.date));
   const years = ['全部', ...new Set(combinedEvents.map(e => e.year).filter(Boolean))].sort((a,b) => a === '全部' ? -1 : b === '全部' ? 1 : b.localeCompare(a));
   const categories = ['全部', ...new Set(combinedEvents.map(e => e.tag).filter(Boolean))];
   const normalizedSearch = search.trim().toLocaleLowerCase();
@@ -184,12 +199,12 @@ function App() {
             <div className="result-summary" aria-live="polite">找到 {filtered.length} 場活動</div>
             <div className="event-grid">{filtered.map((event, i) => <article className="event-card" key={event.id}>
               <button className="event-photo" onClick={() => setSelectedEvent(event)} aria-label={`查看${event.title}`}>
-                <img loading="lazy" src={event.image?.trim() || defaultEventCover} onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = defaultEventCover; }} alt={event.title + (isDemo && event.id !== waterfallEvent.id ? '示範配圖' : '活動封面')} /><span className="photo-number">0{i+1}</span><span className="photo-more"><Arrow diagonal /></span>
+                <img loading="lazy" src={event.image?.trim() || defaultEventCover} onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = defaultEventCover; }} alt={event.title + (isDemo && !featuredEventIds.has(event.id) ? '示範配圖' : '活動封面')} /><span className="photo-number">0{i+1}</span><span className="photo-more"><Arrow diagonal /></span>
               </button>
               <div className="event-meta"><span>{event.date}</span><span className="meta-dot">•</span><span>{event.tag}</span></div>
               <button className="event-title" onClick={() => setSelectedEvent(event)}>{withoutEndingPunctuation(event.title)}</button>
               <p className="event-summary">{withoutEndingPunctuation(event.summary)}</p>
-              <div className="event-footer"><span>{event.count}{isDemo && event.id !== waterfallEvent.id ? ' · 示範內容' : ''}</span><button onClick={() => setSelectedEvent(event)}>閱讀故事 <Arrow /></button></div>
+              <div className="event-footer"><span>{event.count}{isDemo && !featuredEventIds.has(event.id) ? ' · 示範內容' : ''}</span><button onClick={() => setSelectedEvent(event)}>閱讀故事 <Arrow /></button></div>
             </article>)}</div>
             {filtered.length === 0 && <div className="no-events"><h3>還沒找到符合條件的活動</h3><p>可以試著調整關鍵字或清除篩選條件</p><button onClick={() => {setSearch('');setCategory('全部');setYear('全部');}}>顯示所有活動</button></div>}
             <div className="center-footnote">{isDemo ? '— 更多真實活動，將在正式上線後陸續收藏 —' : '— 謝謝你和我們一起收藏這些片刻 —'}</div>
@@ -204,12 +219,12 @@ function App() {
       <footer><div className="footer-brand"><BrandMark /><div><strong>圓滿</strong><small>把每一段相聚，收藏成光</small></div></div><div className="footer-right"><span>© 2026 COMPLETE LIFE</span><span>一個關於我們的故事收藏所</span></div></footer>
 
       {selectedEvent && <div className="modal-backdrop" onClick={() => setSelectedEvent(null)}><section className="event-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" onClick={e => e.stopPropagation()}>
-        <button className="modal-close" onClick={() => setSelectedEvent(null)} aria-label="關閉">✕</button><img src={selectedEvent.image?.trim() || defaultEventCover} onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = defaultEventCover; }} alt={selectedEvent.title + (isDemo && selectedEvent.id !== waterfallEvent.id ? '示意圖片' : '活動封面')} /><div className="modal-content"><p className="eyebrow">{selectedEvent.date} · {selectedEvent.tag}</p><h2 id="modal-title">{withoutEndingPunctuation(selectedEvent.title)}</h2><p>{withoutEndingPunctuation(selectedEvent.story || selectedEvent.summary)}</p>
+        <button className="modal-close" onClick={() => setSelectedEvent(null)} aria-label="關閉">✕</button><img src={selectedEvent.image?.trim() || defaultEventCover} onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = defaultEventCover; }} alt={selectedEvent.title + (isDemo && !featuredEventIds.has(selectedEvent.id) ? '示意圖片' : '活動封面')} /><div className="modal-content"><p className="eyebrow">{selectedEvent.date} · {selectedEvent.tag}</p><h2 id="modal-title">{withoutEndingPunctuation(selectedEvent.title)}</h2><p>{withoutEndingPunctuation(selectedEvent.story || selectedEvent.summary)}</p>
           {selectedEvent.location && <p className="event-location">地點｜{selectedEvent.location}</p>}
           {selectedEvent.photos?.length > 0 && <div className="modal-gallery">{selectedEvent.photos.map((url,i) => <img key={i} loading="lazy" src={url} alt={selectedEvent.title + '照片 ' + (i+1)} />)}</div>}
           <EventVideo url={selectedEvent.videoUrl} title={selectedEvent.title} />
           {selectedEvent.id === waterfallEvent.id && <p>配樂：<a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400037">Carefree</a> — Kevin MacLeod，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>；已調整長度及音量</p>}
-          {isDemo && selectedEvent.id !== waterfallEvent.id && <div className="modal-note">這是示範活動，正式活動的照片、故事與影片將由管理員審核發布後顯示</div>}<button onClick={() => setSelectedEvent(null)}>回到活動紀錄 <Arrow /></button></div>
+          {isDemo && !featuredEventIds.has(selectedEvent.id) && <div className="modal-note">這是示範活動，正式活動的照片、故事與影片將由管理員審核發布後顯示</div>}<button onClick={() => setSelectedEvent(null)}>回到活動紀錄 <Arrow /></button></div>
       </section></div>}
     </>
   );
