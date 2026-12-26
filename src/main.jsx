@@ -58,7 +58,19 @@ const reunionEvent = {
   videoUrl: 'https://ronwang82-singingbowl.github.io/group-activity-archive/reunion-20260927.mp4',
   count: '活動影片'
 };
-const featuredEvents = [waterfallEvent, reunionEvent];
+const christmasEvent = {
+  id: 'christmas-eve-20261224',
+  date: '2026.12.24',
+  year: '2026',
+  tag: '相聚時光',
+  title: '平安夜心靈饗宴',
+  summary: '從蒙眼吃晚餐到舉杯乾杯，這個平安夜，我們一起回味這一年',
+  story: '戴上眼罩，聽著小幫手輕聲提醒吸管在哪裡，慢慢嚐每一口。吃完飯，我們提筆寫下這一年值得為自己驕傲的事。最後，大家擠進鏡頭裡，一起喊出「因為有你，所以圓滿！」',
+  image: `${import.meta.env.BASE_URL}events/christmas-eve-20261224.jpg`,
+  videoUrl: 'https://ronwang82-singingbowl.github.io/group-activity-archive/events/christmas-eve-20261224.mp4',
+  count: '活動影片'
+};
+const featuredEvents = [waterfallEvent, reunionEvent, christmasEvent];
 const featuredEventIds = new Set(featuredEvents.map(event => event.id));
 
 function Arrow({ diagonal = false }) { return <span aria-hidden="true" className="arrow">{diagonal ? '↗' : '→'}</span>; }
