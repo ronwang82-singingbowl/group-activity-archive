@@ -108,3 +108,20 @@
 .hero-pagination{position:absolute;right:6.2%;bottom:32px;z-index:2;font-size:10px;letter-spacing:.2em}
 @media(max-width:850px){.hero-pagination{right:6%;bottom:18px;font-size:9px}}
 
+
+/* Keep the full group visible above the caption at every aspect ratio. */
+.hero-group-frame { position:absolute; inset:0; overflow:hidden; background:#272e26; }
+.hero-group-frame .hero-img { filter:blur(32px) brightness(.44); transform:scale(1.15); }
+.hero-group-photo { position:absolute; inset:0 0 96px; width:100%; height:calc(100% - 96px); object-fit:contain; }
+.hero-group .hero-shade { background:none; }
+.hero-group .hero-content { top:auto; bottom:0; left:5%; right:5%; max-width:none; height:96px; transform:none; display:flex; align-items:center; }
+.hero-group .hero-content h1 { font-size:clamp(18px,2vw,28px); margin:0; line-height:1.45; letter-spacing:.06em; }
+.hero-group h1 br,.hero-group .hero-side,.hero-group .hero-content p { display:none; }
+.hero-group h1 em { margin-left:.5em; }
+.hero-group .hero-pagination { bottom:40px; }
+@media(max-width:700px) {
+  .hero-group .hero-content { display:block; height:auto; top:min(calc(50% + 28.2vw + 12px), calc(100% - 96px)); bottom:auto; text-align:center; }
+  .hero-group-photo { inset:0; height:100%; max-height:calc(100% - 200px); margin:auto; }
+  .hero-group .hero-content .eyebrow { display:block; margin:0 0 10px; font-size:10px; }
+  .hero-group .hero-pagination { bottom:18px; }
+}
